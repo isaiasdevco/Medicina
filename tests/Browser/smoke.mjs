@@ -72,7 +72,7 @@ try {
     assert.equal((await context.request.get(`${base}/lista`)).status(), 403);
     artisan('app:authorize-staff', 'browser@example.test');
     await page.reload();
-    await page.getByText('Gestionar pacientes').waitFor();
+    await page.getByText('Últimos pacientes registrados').waitFor();
     completed('registration, pending approval and explicit staff authorization');
     assert.equal((await context.request.post(`${base}/formMedico`, { form: { nombre: 'Sin token', especialidad: 'General' } })).status(), 419);
     completed('real HTTP requests reject missing CSRF tokens');
@@ -145,7 +145,8 @@ try {
     assert.equal(await page.locator('[name="alergia[]"]').inputValue(), 'Polen');
     await page.locator('#apellido').fill('Actualizado');
     await page.getByRole('button', { name: 'Guardar cambios' }).click();
-    await page.waitForURL(`${base}/lista`);
+    await page.waitForURL(`${base}/paciente/${id}`);
+    await page.getByRole('link', { name: 'Descargar PDF' }).waitFor();
     assert.equal((await context.request.get(`${base}/paciente/${id}/foto`)).status(), 200);
     const pdf = await context.request.get(`${base}/paciente/pdf/${id}`);
     assert.equal(pdf.status(), 200);
