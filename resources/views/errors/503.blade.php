@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '503')
+@section('titulo', 'Sistema en mantenimiento')
+@section('mensaje', 'Estamos actualizando el sistema. Vuelva a intentarlo en unos minutos.')
+@section('sin_sesion', '1')
