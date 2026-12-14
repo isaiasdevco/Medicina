@@ -77,6 +77,12 @@
         },
         "platform": {
             "php": "8.2.0"
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-dsy9-9bhh-pkx6": "Pint solo se usa en desarrollo para formatear el código del propio proyecto. La versión corregida exige PHP 8.3 y el proyecto mantiene compatibilidad con PHP 8.2 (XAMPP)."
+            },
+            "abandoned": "report"
         }
     },
     "minimum-stability": "stable",
