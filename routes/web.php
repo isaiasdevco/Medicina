@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MedicoController;
 use App\Http\Controllers\PacienteController;
@@ -9,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 Route::view('/', 'welcome')->name('welcome');
+Route::post('/demo', DemoController::class)->middleware(['guest', 'throttle:10,1'])->name('demo.login');
 Route::get('/home', [HomeController::class, 'index'])->middleware('clinical.headers')->name('home');
 
 Route::middleware(['auth', 'clinical.access', 'clinical.headers'])->group(function () {

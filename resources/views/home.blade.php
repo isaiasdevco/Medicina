@@ -147,7 +147,11 @@
         @if($sinMedico > 0)
             <div class="aviso aviso-alerta mb-3"><strong>{{ $sinMedico }}</strong> {{ $sinMedico === 1 ? 'paciente no tiene' : 'pacientes no tienen' }} médico asignado.</div>
         @endif
-        <div class="aviso mb-3">La información de pacientes es confidencial. Utilice únicamente datos ficticios en esta demostración.</div>
+        @if(\App\Http\Controllers\DemoController::esDemo(auth()->user()))
+            <div class="aviso mb-3"><strong>Estás usando la cuenta de demostración.</strong> Puedes crear, editar y eliminar datos libremente: son ficticios y otras personas también pueden verlos.</div>
+        @else
+            <div class="aviso mb-3">La información de pacientes es confidencial. Utilice únicamente datos ficticios en esta demostración.</div>
+        @endif
     </div>
 </div>
 @else
