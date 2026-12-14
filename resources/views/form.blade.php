@@ -33,6 +33,22 @@
                     <label for="fecha_nacimiento">Fecha de nacimiento</label>
                     <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required max="{{ now()->format('Y-m-d') }}" class="form-control" value="{{ $oldText['fecha_nacimiento'] ?? (isset($paciente) ? $paciente->fecha_nacimiento->format('Y-m-d') : '') }}">
                 </div>
+                <div class="form-row">
+                    <div class="form-group col-md-7">
+                        <label for="telefono">Teléfono <span class="text-muted font-weight-normal">(opcional)</span></label>
+                        <input type="tel" id="telefono" name="telefono" maxlength="30" autocomplete="off" class="form-control" value="{{ $oldText['telefono'] ?? ($paciente->telefono ?? '') }}">
+                    </div>
+                    <div class="form-group col-md-5">
+                        <label for="grupo_sanguineo">Grupo sanguíneo <span class="text-muted font-weight-normal">(opcional)</span></label>
+                        @php $grupoActual = $oldText['grupo_sanguineo'] ?? ($paciente->grupo_sanguineo ?? ''); @endphp
+                        <select id="grupo_sanguineo" name="grupo_sanguineo" class="form-control">
+                            <option value="">Sin registrar</option>
+                            @foreach(\App\Models\Paciente::GRUPOS_SANGUINEOS as $grupo)
+                                <option value="{{ $grupo }}" @selected($grupoActual === $grupo)>{{ $grupo }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
                 <div class="form-group">
                     <label for="enfermedades">Enfermedades</label>
                     <input id="enfermedades" name="enfermedades" required maxlength="255" class="form-control" value="{{ $oldText['enfermedades'] ?? ($paciente->enfermedades ?? '') }}">

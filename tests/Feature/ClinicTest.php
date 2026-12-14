@@ -55,7 +55,7 @@ class ClinicTest extends TestCase
         return [
             ['GET', '/lista'], ['GET', '/form'], ['POST', '/form'],
             ['GET', '/form/1/edit'], ['PUT', '/form/1'], ['DELETE', '/form/1'],
-            ['GET', '/paciente/1/foto'], ['GET', '/paciente/pdf/1'], ['GET', '/lista/qr/1'],
+            ['GET', '/paciente/1'], ['GET', '/paciente/1/foto'], ['GET', '/paciente/pdf/1'], ['GET', '/lista/qr/1'],
             ['GET', '/listaMedico'], ['GET', '/formMedico'], ['POST', '/formMedico'],
             ['GET', '/formMedico/1/edit'], ['PUT', '/formMedico/1'], ['DELETE', '/formMedico/1'],
         ];
@@ -90,7 +90,7 @@ class ClinicTest extends TestCase
         $patient = $this->patient();
         $this->actingAs(User::factory()->create());
         foreach ([
-            '/form/'.$patient->id.'/edit', '/form/999999/edit', '/formMedico/999999/edit',
+            '/form/'.$patient->id.'/edit', '/paciente/'.$patient->id, '/form/999999/edit', '/formMedico/999999/edit',
             '/paciente/999999/foto', '/paciente/pdf/999999', '/lista/qr/999999',
         ] as $url) {
             $this->get($url)->assertForbidden();

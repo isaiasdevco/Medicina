@@ -8,9 +8,12 @@ use Illuminate\Http\Request;
 
 class MedicoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('listaMedico', ['medicos' => Medico::withCount('pacientes')->orderBy('nombre')->paginate(15)]);
+        $busqueda = $this->searchTerm($request);
+        $medicos = Medico::withCount('pacientes')->buscar($busqueda)->orderBy('nombre')->paginate(15)->withQueryString();
+
+        return view('listaMedico', compact('medicos', 'busqueda'));
     }
 
     public function create()
@@ -41,6 +44,11 @@ class MedicoController extends Controller
     {
         if ($medico->pacientes()->exists()) {
             return $this->assignedDoctorResponse();
+        }
+        if ($medico->citas()->exists()) {
+            return redirect()->route('medico.index')->withErrors([
+                'medico' => 'No se puede eliminar un médico con citas registradas. Reasigne o elimine sus citas primero.',
+            ]);
         }
         try {
             $medico->delete();

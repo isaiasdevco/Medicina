@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '500')
+@section('titulo', 'Ocurrió un error inesperado')
+@section('mensaje', 'No pudimos completar la solicitud. Inténtelo de nuevo en unos minutos.')
+@section('sin_sesion', '1')

@@ -29,6 +29,12 @@ return [
     'env' => env('APP_ENV', 'production'),
 
     /*
+    | Botón «Probar con cuenta demo» en el inicio de sesión. Actívelo solo
+    | en instalaciones con datos ficticios: cualquiera podrá entrar con él.
+    */
+    'demo' => (bool) env('APP_DEMO', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------

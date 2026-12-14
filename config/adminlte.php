@@ -71,12 +71,12 @@ return [
     |
     */
 
-    'logo' => '<b>Medicina</b>',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
+    'logo' => 'Medicina',
+    'logo_img' => 'images/logo.svg',
+    'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img_alt' => 'Logotipo de Medicina',
 
     /*
     |--------------------------------------------------------------------------
@@ -92,10 +92,10 @@ return [
     */
 
     'auth_logo' => [
-        'enabled' => false,
+        'enabled' => true,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'Auth Logo',
+            'path' => 'images/logo.svg',
+            'alt' => 'Logotipo de Medicina',
             'class' => '',
             'width' => 50,
             'height' => 50,
@@ -118,11 +118,11 @@ return [
     */
 
     'preloader' => [
-        'enabled' => true,
+        'enabled' => false,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'AdminLTE Preloader Image',
+            'path' => 'images/logo.svg',
+            'alt' => 'Cargando Medicina',
             'effect' => 'animation__shake',
             'width' => 60,
             'height' => 60,
@@ -162,7 +162,7 @@ return [
 
     'layout_topnav' => null,
     'layout_boxed' => null,
-    'layout_fixed_sidebar' => null,
+    'layout_fixed_sidebar' => true,
     'layout_fixed_navbar' => null,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
@@ -179,12 +179,12 @@ return [
     |
     */
 
-    'classes_auth_card' => 'card-outline card-primary',
+    'classes_auth_card' => '',
     'classes_auth_header' => '',
     'classes_auth_body' => '',
     'classes_auth_footer' => '',
     'classes_auth_icon' => '',
-    'classes_auth_btn' => 'btn-flat btn-primary',
+    'classes_auth_btn' => 'btn-primary',
 
     /*
     |--------------------------------------------------------------------------
@@ -204,7 +204,7 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
+    'classes_sidebar' => 'sidebar-dark-primary',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-white navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
@@ -309,73 +309,62 @@ return [
     'menu' => [
         // Navbar items:
         [
-            'type' => 'navbar-search',
-            'text' => 'search',
-            'topnav_right' => true,
-        ],
-        [
             'type' => 'fullscreen-widget',
             'topnav_right' => true,
         ],
 
         // Sidebar items:
         [
-            'type' => 'sidebar-menu-search',
-            'text' => 'search',
-        ],
-        [
-            'text' => 'blog',
-            'url' => 'admin/blog',
-            'can' => 'manage-blog',
-        ],
-        [
-            'text' => 'Inicio',
+            'text' => 'Panel principal',
             'route' => 'home',
-            'icon' => 'fa fa-home',
+            'icon' => 'fas fa-fw fa-chart-line',
         ],
-        ['header' => 'Gestión Hospitalaria'],
-
-        /*RECUERDA EL TEXT es como se llama la seccion
-        url es el nombre del archivo que esta en views
-         */
-
+        ['header' => 'GESTIÓN CLÍNICA', 'can' => 'access-clinic'],
+        [
+            'text' => 'Agenda de citas',
+            'route' => 'cita.index',
+            'can' => 'access-clinic',
+            'icon' => 'far fa-fw fa-calendar-alt',
+            'active' => ['citas', 'citas/*'],
+        ],
         [
             'text' => 'Pacientes',
             'can' => 'access-clinic',
-            'icon' => 'fa fa-users',
+            'icon' => 'fas fa-fw fa-users',
             'submenu' => [
                 [
-                    'text' => 'Registrar Paciente',
-                    'url' => 'form',
-                    'icon' => 'fas fa-fw fa-user',
+                    'text' => 'Registrar paciente',
+                    'route' => 'paciente.create',
+                    'icon' => 'fas fa-fw fa-user-plus',
+                    'active' => ['form'],
                 ],
-
                 [
-                    'text' => 'Listado de Pacientes',
-                    'url' => 'lista',
-                    'icon' => 'fa fa-folder',
+                    'text' => 'Listado de pacientes',
+                    'route' => 'paciente.index',
+                    'icon' => 'fas fa-fw fa-folder-open',
+                    'active' => ['lista', 'lista/*', 'paciente/*', 'form/*'],
                 ],
             ],
         ],
         [
             'text' => 'Médicos',
             'can' => 'access-clinic',
-            'icon' => 'fa fa-hospital',
+            'icon' => 'fas fa-fw fa-hospital',
             'submenu' => [
                 [
-                    'text' => 'Registrar Medico',
-                    'url' => 'formMedico',
-                    'icon' => 'fa fa-user-md',
+                    'text' => 'Registrar médico',
+                    'route' => 'medico.create',
+                    'icon' => 'fas fa-fw fa-user-md',
+                    'active' => ['formMedico'],
                 ],
-
                 [
-                    'text' => 'Listado de Medicos',
-                    'url' => 'listaMedico',
-                    'icon' => 'fa fa-folder',
+                    'text' => 'Listado de médicos',
+                    'route' => 'medico.index',
+                    'icon' => 'fas fa-fw fa-stethoscope',
+                    'active' => ['listaMedico', 'formMedico/*'],
                 ],
             ],
         ],
-
     ],
 
     /*
@@ -413,6 +402,16 @@ return [
     */
 
     'plugins' => [
+        'Medicina' => [
+            'active' => true,
+            'files' => [
+                [
+                    'type' => 'css',
+                    'asset' => true,
+                    'location' => 'css/medicina.css',
+                ],
+            ],
+        ],
         'Datatables' => [
             'active' => false,
             'files' => [

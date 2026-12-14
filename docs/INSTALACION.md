@@ -11,6 +11,8 @@ Para Windows, consulte también la [guía de XAMPP](XAMPP.md).
 
 ## Instalación local
 
+En Windows, si `git clone` falla con «Filename too long», active las rutas largas antes de clonar: `git config --global core.longpaths true`.
+
 Desde la carpeta del proyecto:
 
 ```bash
@@ -31,6 +33,10 @@ Los recursos de AdminLTE se instalan desde Composer. Para editar los recursos de
 
 ## Cuentas y permisos
 
+La forma más sencilla de revisar el proyecto es el botón **Probar con cuenta demo** del inicio de sesión y de la portada. Entra con la cuenta `demo@medicina.test` sin contraseña y carga los datos ficticios si la base está vacía. Se controla con `APP_DEMO` en `.env` (activado en `.env.example`). Desactívelo con `APP_DEMO=false` en cualquier instalación con datos reales, porque cualquiera podría entrar con el botón.
+
+También desde la terminal, `php artisan app:demo` crea la cuenta autorizada `demo@medicina.test` con una contraseña aleatoria que se muestra una sola vez y carga los datos ficticios. Con `--email=` autoriza una cuenta existente en lugar de la de demostración. El comando se niega a ejecutarse con `APP_ENV=production`.
+
 Registre una cuenta desde la interfaz y habilite su acceso clínico desde una consola de confianza:
 
 ```bash
@@ -43,13 +49,17 @@ Para retirar ese permiso:
 php artisan app:authorize-staff tu-correo@example.com --revoke
 ```
 
+Para cargar médicos, pacientes y citas ficticios de demostración, ejecute `php artisan db:seed --class=DemoSeeder`. Las citas se crean con fechas relativas al día en que se ejecuta (atendidas en meses anteriores, algunas hoy y otras en los próximos días). El comando puede repetirse sin duplicar registros y no crea cuentas.
+
+La agenda usa la zona horaria de `APP_TIMEZONE` (por defecto `America/Guayaquil`). Ajústela en `.env` si la clínica está en otro país.
+
 Las cuentas nuevas no tienen acceso clínico. El personal autorizado comparte el directorio de pacientes y médicos. La recuperación de contraseña requiere configurar un servicio de correo; `MAIL_MAILER=log` se utiliza en desarrollo.
 
 ## Fotografías y datos
 
 Las fotografías se guardan en `storage/app/private/pacientes/` y se consultan mediante rutas protegidas. No necesitan `storage:link`. Se admiten JPG, PNG y WebP de hasta 4 MiB y 3000 × 3000 píxeles. La cámara requiere HTTPS o localhost y permiso del navegador.
 
-Eliminar un paciente borra sus asignaciones y su fotografía de forma definitiva. Un médico con pacientes asignados no puede eliminarse hasta reasignarlos. Utilice datos ficticios para las demostraciones.
+Eliminar un paciente borra sus asignaciones, sus citas y su fotografía de forma definitiva. Un médico con pacientes o citas asignados no puede eliminarse hasta reasignarlos. Utilice datos ficticios para las demostraciones.
 
 ## Actualizar una instalación
 
